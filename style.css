@@ -6,22 +6,6 @@
     min-width: 0;
 }
 
-@font-face {
-    font-family: 'HYWenHei-HEW';
-    src: url('fonts/hywenhei-hew.eot');
-    /* IE 9 Compatibility Mode */
-    src: url('fonts/hywenhei-hew.eot?#iefix') format('embedded-opentype'),
-        /* IE < 9 */
-        url('fonts/hywenhei-hew.woff2') format('woff2'),
-        /* Super Modern Browsers */
-        url('fonts/hywenhei-hew.woff') format('woff'),
-        /* Firefox >= 3.6, any other modern browser */
-        url('fonts/hywenhei-hew.ttf') format('truetype'),
-        /* Safari, Android, iOS */
-        url('fonts/hywenhei-hew.svg#hywenhei-hew') format('svg');
-    /* Chrome < 4, Legacy iOS */
-}
-
 .header {
     position: sticky;
     top: 0;
@@ -36,7 +20,7 @@
 header a {
     text-decoration: none;
     color: rgb(98, 28, 28);
-    font-family: 'HYWenHei-HEW';
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 20px;
 }
 .navbar {
@@ -396,44 +380,232 @@ html { scroll-behavior: smooth; }
     text-shadow: none;
 }
 
-/* адаптив — в конце файла, чтобы перекрывать правила карточки */
+/* =========================================================
+   АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+   Правила ниже перекрывают правила выше — первая часть файла
+   до комментария «ЧАСТЬ — дизайн» осталась без изменений.
+   ========================================================= */
 
-@media (max-width: 640px) {
+/* планшеты и узкие ноутбуки: карточку и заголовок чуть меньше */
+@media (max-width: 900px) {
+    .header,
+    .liga { padding-inline: 20px; }
+    .liga > h1 { font-size: clamp(48px, 8vw, 72px); }
+    .showcase-card { width: 280px; }
+}
+
+/* телефоны (портрет и ландшафт) */
+@media (max-width: 760px) {
+    .header {
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 10px 20px;
+    }
+    .logo { font-size: 19px; }
+    .logo::before {
+        width: 26px;
+        height: 26px;
+        margin-right: 6px;
+        font-size: 18px;
+    }
+    .navbar {
+        flex: 1 1 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .navbar a {
+        padding: 4px 0;
+        font-size: 11px;
+        letter-spacing: .2px;
+    }
+
+    /* 6 колонок: контент на всю ширину, кнопки — по 3, статистика — по 2 */
     .liga {
-            grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    min-height: calc(100vh - 64px);
-    gap: 14px;
-    padding: 40px 16px 60px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        align-content: start;
+        justify-items: stretch;
+        column-gap: 10px;
+        row-gap: 14px;
+        min-height: calc(100vh - 84px);
+        min-height: calc(100dvh - 84px);
+        padding: 28px 20px 44px;
     }
-        .liga > p:nth-of-type(2),
-        .liga > a,
-        .liga > h2,
-        .liga > h3 { grid-column: 1 / -1;
-    grid-row: auto;
-    justify-self: start;
+    .liga::before { display: none; }
+    .liga > img { display: none; }
+
+    .liga > p:nth-of-type(1) {
+        grid-column: 1 / -1;
+        grid-row: 1;
     }
-        .liga > h1:first-of-type { font-size: clamp(40px, 12vw, 64px);
-    letter-spacing: -2px;
+    .liga > h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin: 0;
+        font-size: clamp(40px, 11vw, 60px);
+        letter-spacing: -2px;
+        text-shadow:
+            2px 0 0 #16161d, -2px 0 0 #16161d,
+            0 2px 0 #16161d, 0 -2px 0 #16161d,
+            3px 3px 0 var(--accent), 6px 6px 0 var(--accent-2);
     }
-        .liga > a { width: 100%;
-    max-width: 280px;
-    min-width: 0;
+    /* у базового правила выше specificity: :first-of-type */
+    .liga > h1:first-of-type { margin: 0; }
+    .liga > p:nth-of-type(2) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        max-width: none;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
     }
-        .liga > a:nth-of-type(2) { margin-left: 0;
+    .liga > a {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 10px;
+        font-size: 11px;
+        letter-spacing: .3px;
     }
-        .liga > h2 { font-size: 22px;
+    .liga > a:nth-of-type(1) {
+        grid-column: 1 / 4;
+        grid-row: 4;
+        justify-self: stretch;
     }
-        .showcase-card {
-            grid-column: 1 / -1;
-    grid-row: 7;
+    .liga > a:nth-of-type(2) {
+        grid-column: 4 / 7;
+        grid-row: 4;
+        justify-self: stretch;
+        margin-left: 0;
+    }
+    .liga > h2 {
+        font-size: clamp(16px, 5vw, 22px);
+        text-align: center;
+    }
+    .liga > h3 {
+        font-size: 9px;
+        text-align: center;
+    }
+
+    .showcase-card {
+        grid-column: 1 / -1;
+        grid-row: 7;
+        width: 100%;
+        max-width: 320px;
+        padding: 18px;
+        justify-self: center;
+        transform: rotate(-2deg);
+    }
+    .showcase-visual { height: 190px; }
+}
+
+/* самые узкие телефоны */
+@media (max-width: 380px) {
+    .header {
+        padding-inline: 14px;
+        gap: 6px 10px;
+    }
+    .logo { font-size: 17px; }
+    .navbar a { font-size: 10px; }
+    .liga {
+        padding-inline: 14px;
+        column-gap: 8px;
+        row-gap: 12px;
+    }
+    .liga > h1 {
+        font-size: clamp(34px, 11vw, 44px);
+        letter-spacing: -1px;
+    }
+    .liga > p:nth-of-type(2) { font-size: 13px; }
+    .liga > a {
+        padding: 11px 6px;
+        font-size: 10px;
+    }
+    .showcase-card {
+        max-width: 100%;
+        transform: none;
+    }
+    .showcase-visual { height: 170px; }
+}
+
+/* ландшафт: меньше вертикальных отступов, контент выше */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 900px) {
+    .liga {
+        min-height: auto;
+        padding-block: 18px 28px;
+    }
+    .showcase-card { max-width: 260px; }
+    .showcase-visual { height: 130px; }
+}
+
+/* =========================================================
+   ЕДИНЫЙ ШРИФТ: SF Local
+   один и тот же файл на Windows / Android / macOS
+   ========================================================= */
+@font-face {
+    font-family: 'SF Local';
+    src: url('fonts/sf-local-regular.woff2?v=2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'SF Local';
+    src: url('fonts/sf-local-bold.woff2?v=2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'SF Local';
+    src: url('fonts/sf-local-bold.woff2?v=2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+/* в SFNS нет блока █ — добираем его (и ₸) из SF Mono */
+@font-face {
+    font-family: 'SF Mono Local';
+    src: url('fonts/sf-mono.woff2?v=2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* убираем автоматическое увеличение текста на мобильных */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* один шрифт для всех элементов — системные стеки больше не нужны */
+html,
+body,
+header a,
+.logo,
+.navbar a,
+.liga,
+.liga > p:nth-of-type(1),
+.liga > h2,
+.showcase-card h4,
+.showcase-label,
+.showcase-card h2,
+.showcase-card h1 {
+    font-family: 'SF Local', 'SF Mono Local', sans-serif;
+}
+
+/* =========================================================
+   ФОН: жёстко держим iframe полноэкранным на ПК и телефоне
+   ========================================================= */
+.bg-frame {
+    display: block;
+    background: #0d0d11;
     width: 100%;
-    max-width: 280px;
-    justify-self: center;
-    transform: rotate(-3deg);
-    }
-        .showcase-visual { height: 230px;
-    }
-        .liga::before { display: none;
-    }   /* на мобильном сетка не нужна и ломает сетку 1fr */
+    height: 100%;
+    max-width: 100%;
+    min-width: 100%;
+    min-height: 100%;
 }
