@@ -46,3 +46,9 @@
     }
     if (chips.length > 0) activate(chips[0]);
 })();
+
+/* год в футере */
+(function () {
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
