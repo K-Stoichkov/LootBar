@@ -1,3 +1,17 @@
+/* =========================================================
+   LOOTBAR · STYLE.CSS — СТРУКТУРА
+   01. Базовый сброс и хедер
+   02. Переменные темы и слои
+   03. Прокрутка и хедер (финальный)
+   04. HERO: сетка, типографика, кнопки, статистика, карточка
+   05. Адаптив (планшеты, телефоны, ландшафт)
+   06. Единый шрифт SF
+   07. Полноэкранный iframe фона
+   08. Нижняя плашка delivery
+   09. Каталог
+   ========================================================= */
+
+/* ===== 01. БАЗОВЫЙ СБРОС ===== */
 * {
     margin: 0;
     padding: 0;
@@ -6,46 +20,20 @@
     min-width: 0;
 }
 
-.header {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px;
-
-    background-color: rgba(153, 41, 41, 0.151);
-}
-
-header a {
-    text-decoration: none;
-    color: rgb(98, 28, 28);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 20px;
-}
+header a { text-decoration: none; }
 .navbar {
     flex: 1;
     display: flex;
-    justify-content: center;  
+    justify-content: center;
     gap: 5%;
-    text-decoration: none;
-
 }
 
 /* =========================================================
    ЧАСТЬ — дизайн 
    ========================================================= */
 
-@media (max-width: 640px) {
-    .header { height: 64px; gap: 12px; }
-    .logo { font-size: 19px; }
-    .logo::before { width: 26px; height: 26px; font-size: 18px; }
-    .navbar { gap: 10px; }
-    .navbar a { font-size: 11px; }
-}
-
+/* ===== 04. ПЕРЕМЕННЫЕ ТЕМЫ ===== */
 :root {
-    --bg: #0d0d11;
     --line: #2a2a36;
     --text: #f2f2f7;
     --muted: #8d8d9b;
@@ -54,27 +42,20 @@ header a {
     --green: #3ddc97;
 }
 
-.header, .liga { position: relative; z-index: 1; }
+/* ===== 05. СЛОИ КОНТЕНТА ===== */
+.liga { position: relative; z-index: 1; }
 
-/* задний фон с анимацией */
-.bg-frame { 
-    position: fixed;
-    inset: 0; 
-    width: 100%; 
-    height: 100%; 
-    border: 0; 
-    pointer-events: none; 
-    z-index: 0; }
-/* плавная прокрутка */
+/* ===== 06. ПРОКРУТКА ===== */
 html { scroll-behavior: smooth; }
 
+/* ===== 07. ХЕДЕР (финальный стиль) ===== */
 /* Наш хедер — стиль из референса */
 
 .header {
     position: sticky;
     top: 0;
     z-index: 50;
-    display: flex;
+    display: flex; 
     align-items: center;
     gap: 30px;
     height: 74px;
@@ -131,20 +112,16 @@ html { scroll-behavior: smooth; }
     clip-path: polygon(30% 0, 70% 0, 70% 30%, 100% 30%, 100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%, 0 30%, 30% 30%);
 }
 
+/* ===== 08. HERO ===== */
 /* =========================================================
    HERO — часть под хедером (текст слева, как в референсе)
    ========================================================= */
 
 .liga {
-    height: auto;
-    /* перекрываем height:100% из части 1 */
-        background: transparent;
-    /* перекрываем светлый фон из части 1 */
-        min-height: calc(100vh - 74px);
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
     grid-template-rows: auto auto auto auto auto auto;
-    align-content: center;
+    align-content: start;
     justify-items: start;
     /* всё прижато к левому краю */
         column-gap: 16px;
@@ -380,6 +357,7 @@ html { scroll-behavior: smooth; }
     text-shadow: none;
 }
 
+/* ===== 09. АДАПТИВ ===== */
 /* =========================================================
    АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
    Правила ниже перекрывают правила выше — первая часть файла
@@ -388,8 +366,6 @@ html { scroll-behavior: smooth; }
 
 /* планшеты и узкие ноутбуки: карточку и заголовок чуть меньше */
 @media (max-width: 900px) {
-    .header,
-    .liga { padding-inline: 20px; }
     .liga > h1 { font-size: clamp(48px, 8vw, 72px); }
     .showcase-card { width: 280px; }
 }
@@ -430,12 +406,9 @@ html { scroll-behavior: smooth; }
         justify-items: stretch;
         column-gap: 10px;
         row-gap: 14px;
-        min-height: calc(100vh - 84px);
-        min-height: calc(100dvh - 84px);
         padding: 28px 20px 44px;
     }
     .liga::before { display: none; }
-    .liga > img { display: none; }
 
     .liga > p:nth-of-type(1) {
         grid-column: 1 / -1;
@@ -540,6 +513,7 @@ html { scroll-behavior: smooth; }
     .showcase-visual { height: 130px; }
 }
 
+/* ===== 10. ЕДИНЫЙ ШРИФТ ===== */
 /* =========================================================
    ЕДИНЫЙ ШРИФТ: SF Local
    один и тот же файл на Windows / Android / macOS
@@ -597,15 +571,367 @@ header a,
     font-family: 'SF Local', 'SF Mono Local', sans-serif;
 }
 
+/* ===== 11. ПОЛНОЭКРАННЫЙ IFRAME ===== */
 /* =========================================================
    ФОН: жёстко держим iframe полноэкранным на ПК и телефоне
    ========================================================= */
 .bg-frame {
+    position: fixed;
+    inset: 0;
     display: block;
     background: #0d0d11;
+    border: 0;
+    pointer-events: none;
+    z-index: 0;
     width: 100%;
     height: 100%;
     max-width: 100%;
     min-width: 100%;
     min-height: 100%;
 }
+
+/* ===== 12. DELIVERY ===== */
+/* =========================================================
+   НИЖНЯЯ ПЛАШКА (.delivery из index.html — код не трогаем)
+   ========================================================= */
+.delivery {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 26px max(20px, calc((100% - 1280px) / 2));
+    /* два пробела после блока со статистикой */
+    margin-top: 2em;
+    margin-bottom: 20px;
+    background: rgba(21, 21, 27, .7);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: 'SF Local', 'SF Mono Local', sans-serif;
+}
+.deliverycard {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 0;
+}
+.deliverycard::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #1f1f2c;
+    color: var(--accent);
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+.deliverycard:nth-child(1)::before { content: "▣"; }
+.deliverycard:nth-child(2)::before { content: "✚"; }
+.deliverycard:nth-child(4)::before { content: "↩"; }
+.deliverycard:nth-child(5)::before { content: "▤"; }
+/* в разметке дублируется карточка «Гарантия качества» */
+.deliverycard:nth-child(3) { display: none; }
+.deliverycard h4 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 13.2px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text);
+}
+.deliverycard p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 13.2px;
+    line-height: 1.45;
+    white-space: normal;
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .delivery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+        padding: 22px 20px;
+    }
+    .deliverycard h4 {
+        white-space: normal;
+    }
+}
+@media (max-width: 380px) {
+    .delivery {
+        padding-inline: 14px;
+        gap: 14px 10px;
+    }
+    .deliverycard {
+        grid-template-columns: 36px minmax(0, 1fr);
+    }
+    .deliverycard::before {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+    .deliverycard h4 { font-size: 13.2px; letter-spacing: .4px; }
+    .deliverycard p  { font-size: 13.2px; }
+}
+
+/* ===== 13. КАТАЛОГ ===== */
+/* =========================================================
+   КАТАЛОГ (разметка уже в index.html — HTML не трогаем)
+   ========================================================= */
+.catalog {
+    position: relative;
+    z-index: 1;
+    padding: 70px max(20px, calc((100% - 1200px) / 2)) 80px;
+    color: var(--text);
+}
+.popularity::before {
+    content: "█ КАТАЛОГ";
+    display: block;
+    margin-bottom: 12px;
+    font: 700 11px/1.4 'SF Local', 'SF Mono Local', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.popularity h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 40px);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 2px 2px 0 var(--accent), 5px 5px 0 var(--accent-2);
+}
+.popularity p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+.allitems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 26px 0 28px;
+}
+.allitems h3 {
+    margin: 0;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    background: rgba(21, 21, 27, .85);
+    font: 700 11px 'SF Local', 'SF Mono Local', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color .2s, border-color .2s, background .2s;
+    cursor: pointer;
+}
+/* первая категория активна при загрузке — полная заливка */
+.allitems h3:first-child {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #17141f;
+}
+/* при наведении — только обводка */
+.allitems h3:hover {
+    background: rgba(21, 21, 27, .85);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+/* при нажатии — полная подсветка */
+.allitems h3:active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #17141f;
+}
+/* когда наводим на другую — первая теряет заливку */
+.allitems:hover h3:first-child:not(:hover) {
+    background: rgba(21, 21, 27, .85);
+    border-color: var(--line);
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .catalog { padding: 48px 20px 60px; }
+    .popularity h1 { font-size: clamp(24px, 8vw, 34px); }
+    .allitems { gap: 8px; margin: 22px 0 24px; }
+    .allitems h3 { padding: 8px 12px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+    .catalog { padding-inline: 14px; }
+}
+
+/* =========================================================
+   КАРТОЧКИ ТОВАРОВ (.fullcads — стиль эталонного бекапа)
+   Изображения добавляются пользователем; сейчас заглушка
+   ========================================================= */
+.fullcads {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+    gap: 20px;
+    padding: 0 max(20px, calc((100% - 1200px) / 2)) 80px;
+    font-family: 'SF Local', 'SF Mono Local', sans-serif;
+}
+.fullcads .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 205px 17px 17px;
+    background: rgba(21, 21, 27, .94);
+    border: 1px solid var(--line);
+    box-shadow: 4px 4px 0 #08080b;
+    transition: .2s;
+}
+.fullcads .card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--accent-2);
+    border-color: var(--accent-2);
+}
+
+/* изображение товара — прозрачный PNG поверх пиксельной подложки */
+.fullcads .card { --product-img: url('assets/product-01.png'); }
+.fullcads .card:nth-child(2) { --product-img: url('assets/product-02.png'); }
+.fullcads .card:nth-child(3) { --product-img: url('assets/product-03.png'); }
+.fullcads .card:nth-child(4) { --product-img: url('assets/product-04.png'); }
+.fullcads .card:nth-child(5) { --product-img: url('assets/product-05.png'); }
+.fullcads .card:nth-child(6) { --product-img: url('assets/product-06.png'); }
+.fullcads .card:nth-child(7) { --product-img: url('assets/product-07.png'); }
+.fullcads .card:nth-child(8) { --product-img: url('assets/product-08.png'); }
+.fullcads .card:nth-child(9) { --product-img: url('assets/product-09.png'); }
+.fullcads .card:nth-child(10) { --product-img: url('assets/product-10.png'); }
+.fullcads .card:nth-child(11) { --product-img: url('assets/product-11.png'); }
+.fullcads .card:nth-child(12) { --product-img: url('assets/product-12.png'); }
+.fullcads .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 205px;
+    background-color: #1d1d2b;
+    background-image:
+        var(--product-img),
+        repeating-linear-gradient(45deg, #1d1d2b 0 8px, #222232 8px 16px);
+    background-size: contain, cover;
+    background-position: center;
+    background-repeat: no-repeat, repeat;
+    pointer-events: none;
+}
+/* декоративная кнопка избранного */
+.fullcads .card::after {
+    content: "♡";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: rgba(13, 13, 17, .75);
+    color: #777783;
+    font-size: 17px;
+}
+
+/* первый <p> из двух — бейдж */
+.fullcads .card > p:first-of-type:not(:last-of-type) {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    margin: 0;
+    padding: 5px 8px;
+    font: 800 10px 'SF Local', 'SF Mono Local', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #17141f;
+    background: var(--accent);
+}
+/* единственный <p> или второй <p> — категория */
+.fullcads .card > p:last-of-type {
+    margin: 0;
+    font: 700 10px 'SF Local', 'SF Mono Local', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.fullcads .card > h2 {
+    margin: 6px 0 8px;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.3;
+    min-height: 44px;
+    color: #f3f3f3;
+}
+.fullcads .card > h1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: auto 0 0;
+    font: 700 17px 'SF Local', 'SF Mono Local', sans-serif;
+    color: #f2f2ff;
+    text-shadow: 2px 2px 0 rgba(108, 92, 231, .45);
+}
+/* декоративная кнопка добавления */
+.fullcads .card > h1::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--accent-2);
+    background: #1f1f2c;
+    color: var(--accent);
+    font-size: 22px;
+    line-height: 1;
+}
+.fullcads .card:hover > h1::after {
+    background: var(--accent);
+    color: #17141f;
+}
+
+@media (max-width: 760px) {
+    .fullcads {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+        padding-inline: 20px;
+    }
+    .fullcads .card { padding: 150px 12px 14px; }
+    .fullcads .card::before { height: 150px; font-size: 58px; }
+    .fullcads .card > h2 { font-size: 13px; min-height: 36px; }
+    .fullcads .card > h1 { font-size: 14px; }
+    .fullcads .card > h1::after { width: 32px; height: 32px; font-size: 18px; }
+}
+@media (max-width: 380px) {
+    .fullcads {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding-inline: 14px;
+    }
+    .fullcads .card { padding: 120px 10px 12px; }
+    .fullcads .card::before { height: 120px; font-size: 46px; }
+    .fullcads .card > p:first-of-type:not(:last-of-type),
+    .fullcads .card > p:last-of-type { font-size: 8px; }
+}
+
+
+
+
+
