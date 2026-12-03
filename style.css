@@ -1127,3 +1127,17 @@ html {
 
 
 
+
+/* ===== 15. Мобильный футер (fix 03.12.2026) ===== */
+@media (max-width: 760px) {
+   .footer { padding: 48px 20px 32px; }
+   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+   .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+   .footer-grid { grid-template-columns: minmax(0, 1fr); }
+   .footer-brand { grid-column: auto; }
+   .footer-form { flex-wrap: wrap; }
+   .footer-form input { min-width: 0; width: 100%; }
+   .footer-form button { flex: 0 0 auto; }
+}
